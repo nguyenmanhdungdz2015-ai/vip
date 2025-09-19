@@ -1,0 +1,60 @@
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local humanoid = char:WaitForChild("Humanoid")
+
+local frame = script.Parent
+local runBtn = frame:WaitForChild("RunButton")
+local spinBtn = frame:WaitForChild("SpinButton")
+local hitboxBtn = frame:WaitForChild("HitboxButton")
+
+local speedOn = false
+local spinOn = false
+local hitboxOn = false
+
+-- 🏃‍♂️ Chạy nhanh
+runBtn.MouseButton1Click:Connect(function()
+	speedOn = not speedOn
+	if speedOn then
+		humanoid.WalkSpeed = 50
+		runBtn.Text = "🏃‍♂️ Chạy Nhanh: ON"
+	else
+		humanoid.WalkSpeed = 16
+		runBtn.Text = "🏃‍♂️ Chạy Nhanh: OFF"
+	end
+end)
+
+-- 🔄 Xoay vòng
+spinBtn.MouseButton1Click:Connect(function()
+	spinOn = not spinOn
+	if spinOn then
+		spinBtn.Text = "🔄 Xoay: ON"
+		while spinOn do
+			char:SetPrimaryPartCFrame(char.PrimaryPart.CFrame * CFrame.Angles(0, math.rad(15), 0))
+			task.wait(0.05)
+		end
+	else
+		spinBtn.Text = "🔄 Xoay: OFF"
+	end
+end)
+
+-- 🎯 Hitbox to
+hitboxBtn.MouseButton1Click:Connect(function()
+	hitboxOn = not hitboxOn
+	local root = char:WaitForChild("HumanoidRootPart")
+	if hitboxOn then
+		root.Size = Vector3.new(10,10,10)
+		root.Transparency = 0.5
+		root.CanCollide = false
+		hitboxBtn.Text = "🎯 Hitbox: ON"
+	else
+		root.Size = Vector3.new(2,2,1)
+		root.Transparency = 1
+		hitboxBtn.Text = "🎯 Hitbox: OFF"
+	end
+end)
+
+-- Reset khi respawn
+player.CharacterAdded:Connect(function(newChar)
+	char = newChar
+	humanoid = char:WaitForChild("Humanoid")
+end)
